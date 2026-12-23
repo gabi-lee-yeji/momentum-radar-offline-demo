@@ -1,13 +1,15 @@
-# 스크린샷 등록 가이드
+# 스크린샷 등록 및 검수 가이드
 
-현재 미등록. 아래 경로에 실제 실행 화면을 추가하면 README의 스크린샷 자리를 이미지로 교체.
+2026-12-23 등록 완료. GitHub Actions 러너의 루프백 주소(127.0.0.1)에서 가상 데이터 데모 서버를 실행하고 Chromium으로 실제 화면 촬영. 외부 서비스 배포 없음.
 
 | 파일 | 촬영 대상 |
 | --- | --- |
-| `dashboard.png` | `http://127.0.0.1:8000/dashboard` |
-| `api-docs.png` | `http://127.0.0.1:8000/docs` |
+| [dashboard.png](dashboard.png) | `http://127.0.0.1:8000/dashboard` — 가상 데이터 기준일 및 관찰 후보 5건 |
+| [api-docs.png](api-docs.png) | Swagger UI `http://127.0.0.1:8000/docs`에서 `GET /eod/meta` 실행 — HTTP 200, 가상 데이터 및 거래 기능 비활성화 확인 |
 
-## 준비 및 검수
+[캡처 실행 기록](https://github.com/gabi-lee-yeji/momentum-radar-offline-demo/actions/runs/51311021628)
+
+## 재촬영 및 검수
 1. [실행 방법](../../README.md#실행-방법)에 따라 가상 샘플만 생성하고 로컬 서버 실행.
 2. 브라우저 주소창, 사용자 프로필, 홈 디렉터리, 개인 설정·키·실제 데이터가 노출되지 않도록 데모 화면 영역만 캡처.
 3. 이미지 자체의 메타데이터에 개인 정보가 없는지 확인. 가상 데이터 표기와 읽기 전용 범위가 보이도록 검수.

@@ -71,16 +71,23 @@ uvicorn kr_momentum.api:app --host 127.0.0.1 --port 8000
 
 생성 결과는 가상 데이터 기반의 기능 확인용. 품질 상태 `PRELIMINARY_OK`는 예비 점검 결과이며 원본 데이터의 정확성 또는 실제 투자 성과 보장 아님.
 
-## 대시보드 스크린샷
+## 실제 데모 실행 화면
 
-> 스크린샷 등록 예정 — 실제 실행 화면으로 교체할 자리이며, 현재 이미지 파일은 미등록 상태.
+2026-12-23 기준 독립 데모의 로컬 서버(127.0.0.1)를 가상 데이터로 실행한 실제 브라우저 캡처.
 
-| 화면 | 예정 이미지 경로 | 확인 포인트 |
-| --- | --- | --- |
-| 로컬 대시보드 | `docs/screenshots/dashboard.png` | 가상 데이터 기준일, 조건별 후보, 테마 활동 |
-| API 문서 | `docs/screenshots/api-docs.png` | 읽기 전용 GET 엔드포인트 |
+### 1. 대시보드
 
-촬영·등록 기준: [스크린샷 가이드](docs/screenshots/README.md). 실제 화면과 혼동되는 임의 이미지 사용 금지.
+![가상 데이터 기반 Momentum Radar 대시보드](docs/screenshots/dashboard.png)
+
+가상 데이터 기준일, 테마 활동 및 장 마감 관찰 후보 5건.
+
+### 2. 실제 API 응답
+
+![Swagger UI GET /eod/meta HTTP 200 응답](docs/screenshots/api-docs.png)
+
+Swagger UI에서 `GET /eod/meta`를 직접 실행한 HTTP 200 응답. `data_source=SYNTHETIC_DEMO`, `trading_enabled=false` 확인.
+
+[캡처·검수 가이드](docs/screenshots/README.md) · [실제 캡처 실행 기록](https://github.com/gabi-lee-yeji/momentum-radar-offline-demo/actions/runs/51311021628)
 
 ## 검증
 
