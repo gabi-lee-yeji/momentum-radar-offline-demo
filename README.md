@@ -24,9 +24,11 @@ Python 기반의 오프라인 데이터 처리 및 조회 API | 독립 공개 �
 
 ## 실행 방법
 
-저장소 루트에서 실행. Python 3.10 이상 필요. Windows에서는 가상환경 활성화 시 `.venv\Scripts\activate` 사용.
+아래처럼 독립 데모 저장소를 내려받아 저장소 루트에서 실행. Python 3.10 이상 필요. Windows에서는 가상환경 활성화 시 `.venv\Scripts\activate` 사용.
 
 ```bash
+git clone https://github.com/gabi-lee-yeji/momentum-radar-offline-demo.git
+cd momentum-radar-offline-demo
 python -m venv .venv
 source .venv/bin/activate
 python -m pip install -e '.[dev]'
@@ -68,6 +70,26 @@ uvicorn kr_momentum.api:app --host 127.0.0.1 --port 8000
 | 조회 화면 | 로컬 `/dashboard` · [화면 소스](src/kr_momentum/dashboard.html) |
 
 생성 결과는 가상 데이터 기반의 기능 확인용. 품질 상태 `PRELIMINARY_OK`는 예비 점검 결과이며 원본 데이터의 정확성 또는 실제 투자 성과 보장 아님.
+
+## 대시보드 스크린샷
+
+> 스크린샷 등록 예정 — 실제 실행 화면으로 교체할 자리이며, 현재 이미지 파일은 미등록 상태.
+
+| 화면 | 예정 이미지 경로 | 확인 포인트 |
+| --- | --- | --- |
+| 로컬 대시보드 | `docs/screenshots/dashboard.png` | 가상 데이터 기준일, 조건별 후보, 테마 활동 |
+| API 문서 | `docs/screenshots/api-docs.png` | 읽기 전용 GET 엔드포인트 |
+
+촬영·등록 기준: [스크린샷 가이드](docs/screenshots/README.md). 실제 화면과 혼동되는 임의 이미지 사용 금지.
+
+## 검증
+
+```bash
+python -m pytest -q
+```
+
+- [GitHub Actions 실행 결과](https://github.com/gabi-lee-yeji/momentum-radar-offline-demo/actions/runs/51240111500): pytest 10건 및 HTTP 8개 경로 서브테스트 통과 (초기 공개 데모 커밋 기준).
+- [공개 범위 및 릴리스 체크리스트](docs/public-demo-scope.md)
 
 ## 구현 범위와 제한
 
